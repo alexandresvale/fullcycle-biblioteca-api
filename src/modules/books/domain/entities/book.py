@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from uuid import UUID, uuid4
 
@@ -6,6 +7,8 @@ from src.modules.books.domain.exceptions import BookUnavailableError
 
 MAX_TITLE_LENGTH = 200
 MAX_AUTHOR_LENGTH = 150
+_ISBN_10_RE = re.compile(r"^\d{9}[\dX]$")
+_ISBN_13_RE = re.compile(r"^\d{13}$")
 
 
 def _validate_text(value: object, field_label: str, max_length: int) -> str:

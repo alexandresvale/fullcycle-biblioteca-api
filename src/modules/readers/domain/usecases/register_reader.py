@@ -1,6 +1,6 @@
-from src.modules.readers.domain.entities import Reader, ReaderCategory
+from src.modules.readers.domain.entities.reader import Reader, ReaderCategory
 from src.modules.readers.domain.exceptions import DuplicateReaderError
-from src.modules.readers.domain.repositories import ReaderRepository
+from src.modules.readers.domain.repositories.reader_repository import ReaderRepository
 
 
 class RegisterReaderUseCase:

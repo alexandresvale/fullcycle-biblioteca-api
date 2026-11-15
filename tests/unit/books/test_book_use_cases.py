@@ -2,7 +2,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from src.modules.books.domain.entities import Book
+from src.modules.books.domain.entities.book import Book
 from src.modules.books.domain.exceptions import BookNotFoundError, DuplicateIsbnError
 from src.modules.books.domain.usecases.get_book import GetBookUseCase
 from src.modules.books.domain.usecases.list_books import ListBooksUseCase

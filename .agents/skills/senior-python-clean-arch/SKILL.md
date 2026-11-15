@@ -67,10 +67,13 @@ from src.core.database import get_db
 
 DbSession = Annotated[Session, Depends(get_db)]
 
+
 def get_loan_repository(db: DbSession) -> LoanRepository:
     return SqlAlchemyLoanRepository(db)
 
+
 LoanRepoDep = Annotated[LoanRepository, Depends(get_loan_repository)]
+
 
 def get_borrow_book_use_case(repo: LoanRepoDep) -> BorrowBookUseCase:
     return BorrowBookUseCase(repo)

@@ -7,6 +7,7 @@ from src.core.exceptions import DomainError
 from src.modules.readers.domain.exceptions import InactiveReaderError
 
 MIN_READER_NAME_LENGTH = 3
+MAX_READER_NAME_LENGTH = 150
 MIN_DOCUMENT_LENGTH = 3
 MAX_DOCUMENT_LENGTH = 30
 _EMAIL_PATTERN = re.compile(r"^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$")
@@ -24,9 +25,10 @@ def _validate_name(raw_name: object) -> str:
     if not isinstance(raw_name, str):
         raise DomainError("Nome do leitor deve ser um texto.")
     normalized = raw_name.strip()
-    if len(normalized) < MIN_READER_NAME_LENGTH:
+    if len(normalized) < MIN_READER_NAME_LENGTH or len(normalized) > MAX_READER_NAME_LENGTH:
         raise DomainError(
-            f"Nome do leitor deve ter pelo menos {MIN_READER_NAME_LENGTH} caracteres."
+            f"Nome do leitor deve ter entre {MIN_READER_NAME_LENGTH} "
+            f"e {MAX_READER_NAME_LENGTH} caracteres."
         )
     return normalized
 
@@ -80,7 +82,7 @@ def _validate_active(raw_active: object) -> bool:
     return raw_active
 
 
-@dataclass
+@dataclass(init=False)
 class Reader:
     """Entidade de domínio representando um leitor cadastrado na biblioteca."""
 
@@ -91,12 +93,21 @@ class Reader:
     active: bool = True
     id: UUID = field(default_factory=uuid4)
 
-    def __post_init__(self) -> None:
-        self.name = _validate_name(self.name)
-        self.email = _validate_email(self.email)
-        self.document = _validate_document(self.document)
-        self.category = _validate_category(self.category)
-        self.active = _validate_active(self.active)
+    def __init__(
+        self,
+        name: str,
+        email: str,
+        document: str,
+        category: ReaderCategory = ReaderCategory.STANDARD,
+        active: bool = True,
+        id: UUID | None = None,
+    ) -> None:
+        self.id = id if id is not None else uuid4()
+        self.name = _validate_name(name)
+        self.email = _validate_email(email)
+        self.document = _validate_document(document)
+        self.category = _validate_category(category)
+        self.active = _validate_active(active)
         self._initialized = True
 
     def __setattr__(self, name: str, value: object) -> None:

@@ -2,7 +2,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.modules.readers.domain.entities import ReaderCategory
+from src.modules.readers.domain.entities.reader import ReaderCategory
 
 
 class CreateReaderRequest(BaseModel):

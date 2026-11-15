@@ -5,7 +5,7 @@ from src.modules.books.domain.entities.book import Book
 
 
 class BookRepository(Protocol):
-    """Contrato de persistência para livros do acervo (DIP - SOLID)."""
+    """Contrato de persistência para livros do acervo."""
 
     def save(self, book: Book) -> Book: ...
 
@@ -13,4 +13,4 @@ class BookRepository(Protocol):
 
     def get_by_isbn(self, isbn: str) -> Book | None: ...
 
-    def list_all(self, available_only: bool = False) -> list[Book]: ...
+    def list_all(self, *, available_only: bool = False) -> list[Book]: ...

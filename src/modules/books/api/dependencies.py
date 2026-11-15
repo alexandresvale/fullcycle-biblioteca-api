@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from src.core.database import get_db
 from src.modules.books.data.repository import SqlAlchemyBookRepository
-from src.modules.books.domain.repositories import BookRepository
+from src.modules.books.domain.repositories.book_repository import BookRepository
 from src.modules.books.domain.usecases.get_book import GetBookUseCase
 from src.modules.books.domain.usecases.list_books import ListBooksUseCase
 from src.modules.books.domain.usecases.register_book import RegisterBookUseCase

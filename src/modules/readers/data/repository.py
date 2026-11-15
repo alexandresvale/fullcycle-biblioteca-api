@@ -5,7 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from src.modules.readers.data.model import ReaderModel
-from src.modules.readers.domain.entities import Reader, ReaderCategory
+from src.modules.readers.domain.entities.reader import Reader, ReaderCategory
 from src.modules.readers.domain.exceptions import DuplicateReaderError
 
 

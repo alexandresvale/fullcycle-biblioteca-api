@@ -1,8 +1,8 @@
 from uuid import UUID
 
-from src.modules.readers.domain.entities import Reader
+from src.modules.readers.domain.entities.reader import Reader
 from src.modules.readers.domain.exceptions import ReaderNotFoundError
-from src.modules.readers.domain.repositories import ReaderRepository
+from src.modules.readers.domain.repositories.reader_repository import ReaderRepository
 
 
 class GetReaderUseCase:

@@ -6,15 +6,18 @@ from fastapi.testclient import TestClient
 from src.core.database import SessionLocal
 from src.main import app
 from src.modules.books.data.repository import SqlAlchemyBookRepository
-from src.modules.books.domain.entities import Book
+from src.modules.books.domain.entities.book import Book
 from src.modules.books.domain.exceptions import DuplicateIsbnError
 from src.modules.readers.data.repository import SqlAlchemyReaderRepository
-from src.modules.readers.domain.entities import Reader, ReaderCategory
+from src.modules.readers.domain.entities.reader import Reader, ReaderCategory
 from src.modules.readers.domain.exceptions import DuplicateReaderError
 
 
 def _unique_isbn() -> str:
-    return f"978{uuid4().int % 10_000_000_000:010d}"
+    body = f"978{uuid4().int % 1_000_000_000:09d}"
+    weighted_sum = sum((1 if idx % 2 == 0 else 3) * int(ch) for idx, ch in enumerate(body))
+    checksum = (10 - (weighted_sum % 10)) % 10
+    return f"{body}{checksum}"
 
 
 def _unique_document() -> str:

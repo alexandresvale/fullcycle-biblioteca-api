@@ -5,7 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from src.modules.books.data.model import BookModel
-from src.modules.books.domain.entities import Book
+from src.modules.books.domain.entities.book import Book
 from src.modules.books.domain.exceptions import DuplicateIsbnError
 
 

@@ -1,8 +1,8 @@
 from uuid import UUID
 
-from src.modules.books.domain.entities import Book
+from src.modules.books.domain.entities.book import Book
 from src.modules.books.domain.exceptions import BookNotFoundError
-from src.modules.books.domain.repositories import BookRepository
+from src.modules.books.domain.repositories.book_repository import BookRepository
 
 
 class GetBookUseCase:

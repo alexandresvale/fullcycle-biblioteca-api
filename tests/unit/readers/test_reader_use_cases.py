@@ -2,7 +2,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from src.modules.readers.domain.entities import Reader, ReaderCategory
+from src.modules.readers.domain.entities.reader import Reader, ReaderCategory
 from src.modules.readers.domain.exceptions import DuplicateReaderError, ReaderNotFoundError
 from src.modules.readers.domain.usecases.get_reader import GetReaderUseCase
 from src.modules.readers.domain.usecases.list_readers import ListReadersUseCase

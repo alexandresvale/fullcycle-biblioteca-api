@@ -1,7 +1,7 @@
 import pytest
 
 from src.core.exceptions import DomainError
-from src.modules.readers.domain.entities import Reader, ReaderCategory
+from src.modules.readers.domain.entities.reader import Reader, ReaderCategory
 from src.modules.readers.domain.exceptions import InactiveReaderError
 
 
