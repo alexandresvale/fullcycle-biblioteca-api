@@ -4,6 +4,8 @@ import pytest
 
 from src.core.exceptions import ConflictError, DomainError
 from src.modules.books.domain.entities.book import Book
+from src.core.exceptions import DomainError
+from src.modules.books.domain.entities import Book
 from src.modules.books.domain.exceptions import BookUnavailableError
 from src.modules.books.domain.repositories.book_repository import BookRepository
 
@@ -30,6 +32,7 @@ class _InMemoryBookRepository:
 
 
 def test_create_book_with_valid_isbn13_initializes_available_copies() -> None:
+def test_book_initializes_available_copies_equal_to_total_and_normalizes_isbn() -> None:
     book = Book(
         title="  Clean Architecture  ",
         author="  Robert C. Martin  ",
@@ -58,13 +61,18 @@ def test_create_book_normalizes_valid_isbn10_and_isbn13(
     raw_isbn: str,
     expected_isbn: str,
 ) -> None:
+def test_book_accepts_isbn_10_with_trailing_x() -> None:
     book = Book(
         title="Clean Code",
         author="Robert C. Martin",
         isbn=raw_isbn,
+        title="Domain-Driven Design",
+        author="Eric Evans",
+        isbn="0-321-12521-x",
         total_copies=1,
     )
     assert book.isbn == expected_isbn
+    assert book.isbn == "032112521X"
 
 
 @pytest.mark.parametrize(
@@ -86,24 +94,40 @@ def test_invalid_isbn_raises_domain_error(invalid_isbn: str) -> None:
             isbn=invalid_isbn,
             total_copies=1,
         )
+def test_book_allocate_and_release_copy() -> None:
+    book = Book(
+        title="Refactoring",
+        author="Martin Fowler",
+        isbn="9780134757599",
+        total_copies=1,
+    )
 
+    book.allocate_copy()
+    assert book.available_copies == 0
+    assert book.has_available_copy() is False
 
 def test_invalid_title_and_author_raise_domain_error() -> None:
     with pytest.raises(DomainError):
         Book(title="   ", author="Autor", isbn="9780132350884", total_copies=1)
+    with pytest.raises(BookUnavailableError):
+        book.allocate_copy()
 
     with pytest.raises(DomainError):
         Book(title="T" * 201, author="Autor", isbn="9780132350884", total_copies=1)
 
     with pytest.raises(DomainError):
         Book(title="Título", author=" ", isbn="9780132350884", total_copies=1)
+    book.release_copy()
+    assert book.available_copies == 1
 
     with pytest.raises(DomainError):
         Book(title="Título", author="A" * 151, isbn="9780132350884", total_copies=1)
+        book.release_copy()
 
 
 @pytest.mark.parametrize(
     ("total_copies", "available_copies"),
+    ("title", "author", "isbn", "total_copies", "available_copies"),
     [
         (0, None),
         (-2, None),
@@ -111,9 +135,21 @@ def test_invalid_title_and_author_raise_domain_error() -> None:
         (2, 3),
         (True, None),
         (2, False),
+        ("", "Author", "9780134494166", 1, None),
+        ("A" * 201, "Author", "9780134494166", 1, None),
+        ("Title", "   ", "9780134494166", 1, None),
+        ("Title", "A" * 151, "9780134494166", 1, None),
+        ("Title", "Author", "12345", 1, None),
+        ("Title", "Author", "9780134494166", 0, None),
+        ("Title", "Author", "9780134494166", 2, -1),
+        ("Title", "Author", "9780134494166", 2, 3),
     ],
 )
 def test_invalid_copy_counts_on_creation_raise_domain_error(
+def test_book_invariants_raise_domain_error(
+    title: str,
+    author: str,
+    isbn: str,
     total_copies: int,
     available_copies: int | None,
 ) -> None:
@@ -122,6 +158,9 @@ def test_invalid_copy_counts_on_creation_raise_domain_error(
             title="DDD",
             author="Eric Evans",
             isbn="9780321125217",
+            title=title,
+            author=author,
+            isbn=isbn,
             total_copies=total_copies,
             available_copies=available_copies,
         )
