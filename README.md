@@ -14,6 +14,23 @@ O ambiente é 100% conteinerizado e provisiona o banco de dados PostgreSQL e a a
 docker compose up --build -d
 ```
 
+---
+
+## 🎬 Roteiro de Demo (Apresentação)
+
+Fluxo rápido (~2 a 3 minutos) para demonstrar a API funcionando com o ambiente já iniciado via `docker compose up --build -d`:
+
+1. **Saúde e contrato da API:**
+   - Acesse `GET /health` para confirmar a disponibilidade e abra o **Swagger UI** em `http://localhost:8000/docs` para explorar os recursos.
+2. **Cadastro de leitor e livro:**
+   - Crie um leitor (`POST /readers`) e um livro (`POST /books`) com exemplares disponíveis, mostrando a validação de entrada e a persistência no PostgreSQL.
+3. **Empréstimo e invariantes de domínio:**
+   - Registre um empréstimo (`POST /loans`) e demonstre a atualização das cópias disponíveis, além das regras de negócio (como bloqueio por indisponibilidade ou limite de empréstimos ativos).
+4. **Devolução e cálculo de multa (`FinePolicy`):**
+   - Execute a devolução do empréstimo e mostre a aplicação da estratégia de multa conforme o perfil do leitor e os dias de atraso (`STANDARD` sem carência vs. `ACADEMIC` com carência de 2 dias).
+5. **Qualidade, segurança e desempenho:**
+   - Mostre o status verde da suíte de testes (`pytest` com cobertura >= 80%), `ruff`, `mypy` e os resultados do `k6` em [docs/desempenho.md](docs/desempenho.md) (`p95 = 143.31 ms` e `0.00%` de erro).
+
 ### Endpoints Principais
 - **Healthcheck:** [http://localhost:8000/health](http://localhost:8000/health)
 - **Documentação Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
